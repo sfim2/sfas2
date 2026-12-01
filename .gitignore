@@ -43,3 +43,6 @@ next-env.d.ts
 
 # static build files
 dist/
+
+# Local registration database
+/.sfim-data/

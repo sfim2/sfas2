@@ -6,6 +6,7 @@ import "bootstrap/dist/css/bootstrap.css";
 import SecondNavigation from "@/app/ui/navigation/SecondNavigation";
 import Footer from "@/app/ui/Footer";
 import React from "react";
+import { usePathname } from "next/navigation";
 
 
 const geistSans = localFont({
@@ -24,13 +25,14 @@ export default function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const registrationPage = usePathname()?.replace(/\/$/, "") === "/sign-up";
     return (
         <html lang="en">
             <title>Stevens Flood Inundation Mapper</title>
             <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
-                <SecondNavigation />
+                {!registrationPage && <SecondNavigation />}
                 {children}
-                <Footer />
+                {!registrationPage && <Footer />}
             </body>
         </html>
     );

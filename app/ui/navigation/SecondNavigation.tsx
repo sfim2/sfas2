@@ -6,7 +6,7 @@ import { Navbar, Nav, Container } from "react-bootstrap";
 
 export default function SecondNavigation() {
     return (
-        <Navbar expand="md" sticky="top" className="sfim-nav" style={{ backgroundColor: '#A32638', minHeight: '80px' }}>
+        <Navbar expand="xl" sticky="top" className="sfim-nav" style={{ backgroundColor: '#A32638', minHeight: '80px' }}>
             <style>{`
                 .sfim-nav {
                     position: relative;
@@ -53,7 +53,7 @@ export default function SecondNavigation() {
                     display: none;
                 }
 
-                @media (max-width: 767px) {
+                @media (max-width: 1199px) {
                     .sfim-nav .navbar-collapse {
                         background-color: transparent;
                         margin-top: 0;
@@ -124,6 +124,7 @@ export default function SecondNavigation() {
                 </Navbar.Brand>
                 <Nav.Link className="px-3 text-lg home-link" href="/">Home</Nav.Link>
                 <Nav.Link className="px-3 text-lg home-link" href="/introduction">Introduction</Nav.Link>
+                <Nav.Link className="px-3 text-lg home-link" href="/sign-up/">My Alerts</Nav.Link>
                 <Navbar.Toggle aria-controls="basic-navbar-nav" className="mr-2" />
                 <span className="sfim-nav-title desktop-title">Stevens Flood Inundation Mapper</span>
                 <Nav.Link href="/" className="sfim-nav-title mobile-title" aria-label="Stevens Flood Inundation Mapper">
@@ -131,8 +132,10 @@ export default function SecondNavigation() {
                 </Nav.Link>
                 <Navbar.Collapse id="basic-navbar-nav">
                     <Nav className="ms-auto">
+                        <Nav.Link className="px-3 text-lg d-xl-none" href="/sign-up/">My Alerts</Nav.Link>
+                        <Nav.Link className="px-3 text-lg" href="/sign-up/">SIGN IN</Nav.Link>
                         <Nav.Link
-                            className="px-3 text-lg d-lg-none"
+                            className="px-3 text-lg d-xl-none"
                             href="/introduction"
                         >
                             INTRODUCTION
