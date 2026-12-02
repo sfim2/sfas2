@@ -155,6 +155,7 @@ export default function SignUpPage() {
                             <a className={`${styles.button} ${styles.secondary}`} href="/">Cancel</a>
                             <button className={styles.button} type="submit">Next</button>
                         </div>
+                        <p className="mt-3">Already have an account? <a href="/sign-in/">Sign in</a></p>
                     </form>
                 ) : step === "review" ? (
                     <form onSubmit={submit} noValidate>
@@ -221,7 +222,10 @@ export default function SignUpPage() {
                 ) : (
                     <>
                         <p className={styles.subtitle} role="status">Your SFIM account was created.</p>
-                        <a className={styles.button} href="/">Return Home</a>
+                        <div className={styles.actions}>
+                            <a className={`${styles.button} ${styles.secondary}`} href="/">Return Home</a>
+                            <a className={styles.button} href="/sign-in/">Sign In</a>
+                        </div>
                     </>
                 )}
             </section>

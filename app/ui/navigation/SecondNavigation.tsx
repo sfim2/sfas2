@@ -3,8 +3,46 @@
 import Image from "next/image";
 import StevensLogo from "@/public/Stevens.png";
 import { Navbar, Nav, Container } from "react-bootstrap";
+import { useEffect, useState } from "react";
+
+const localAccounts = process.env.NEXT_PUBLIC_SFIM_REGISTRATION === "1";
 
 export default function SecondNavigation() {
+    const [signedIn, setSignedIn] = useState<boolean | null>(localAccounts ? null : false);
+    const [signingOut, setSigningOut] = useState(false);
+    const [sessionError, setSessionError] = useState("");
+
+    useEffect(() => {
+        if (!localAccounts) return;
+
+        const controller = new AbortController();
+        fetch("/api/session/", { signal: controller.signal })
+            .then(async (response) => {
+                if (!response.ok) throw new Error("Session check failed");
+                const session = await response.json();
+                setSignedIn(session.signedIn === true);
+            })
+            .catch(() => {
+                if (!controller.signal.aborted) setSignedIn(false);
+            });
+        return () => controller.abort();
+    }, []);
+
+    async function signOut() {
+        if (signingOut) return;
+        setSigningOut(true);
+        setSessionError("");
+        try {
+            const response = await fetch("/api/session/", { method: "DELETE" });
+            if (!response.ok) throw new Error("Sign-out failed");
+            setSignedIn(false);
+        } catch {
+            setSessionError("We could not sign you out. Please try again.");
+        } finally {
+            setSigningOut(false);
+        }
+    }
+
     return (
         <Navbar expand="xl" sticky="top" className="sfim-nav" style={{ backgroundColor: '#A32638', minHeight: '80px' }}>
             <style>{`
@@ -133,7 +171,14 @@ export default function SecondNavigation() {
                 <Navbar.Collapse id="basic-navbar-nav">
                     <Nav className="ms-auto">
                         <Nav.Link className="px-3 text-lg d-xl-none" href="/sign-up/">My Alerts</Nav.Link>
-                        <Nav.Link className="px-3 text-lg" href="/sign-up/">SIGN IN</Nav.Link>
+                        {signedIn === true && (
+                            <Nav.Link as="button" type="button" className="px-3 text-lg text-start"
+                                disabled={signingOut} onClick={signOut}>
+                                {signingOut ? "SIGNING OUT…" : "SIGN OUT"}
+                            </Nav.Link>
+                        )}
+                        {sessionError && <span className="px-3 text-bg-light" role="alert">{sessionError}</span>}
+                        {signedIn === false && <Nav.Link className="px-3 text-lg" href="/sign-in/">SIGN IN</Nav.Link>}
                         <Nav.Link
                             className="px-3 text-lg d-xl-none"
                             href="/introduction"
